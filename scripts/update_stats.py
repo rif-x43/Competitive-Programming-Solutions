@@ -1,4 +1,4 @@
-"""Refresh the numbers on the profile cards and the overview chart (stats.svg).
+"""Refresh the numbers on the profile cards, overview chart and banner.
 
 For each site the number shown is the highest of:
   1. the site's API (Codeforces, LeetCode, AtCoder)
@@ -135,6 +135,9 @@ def draw(stats):
         s, r"(>)Max \d+ · [^<]+(</text>)",
         f"Max {cf['max_rating']} · {cf['max_rank']}", "codeforces.svg rating"))
     edit("stats.svg", lambda s: draw_overview(s, stats))
+    total = sum(site["solved"] for site in stats.values())
+    edit("banner.svg", lambda s: replace_once(
+        s, r'(<text[^>]*font-size="116"[^>]*>)\d+(</text>)', str(total), "banner.svg"))
 
 
 def draw_overview(svg, stats):
